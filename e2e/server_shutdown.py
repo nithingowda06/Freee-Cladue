@@ -7,7 +7,7 @@ import sys
 import threading
 import time
 from concurrent.futures import Future
-from typing import Any
+from typing import cast
 
 import pytest
 
@@ -52,7 +52,7 @@ def join_server(
     if not thread.is_alive():
         return
 
-    node: Any = request.node
+    node = cast("pytest.Item | pytest.Collector", request.node)
     print(
         f"Server shutdown still pending after {time.monotonic() - started:.2f}s: "
         f"{node.nodeid}",
@@ -84,8 +84,7 @@ def join_server(
     )
     if thread.is_alive():
         reason = (
-            f"Admin browser-test server did not stop within {timeout:g}s: "
-            f"{node.nodeid}"
+            f"Admin browser-test server did not stop within {timeout:g}s: {node.nodeid}"
         )
         request.session.shouldstop = reason
         faulthandler.dump_traceback(file=sys.stderr)

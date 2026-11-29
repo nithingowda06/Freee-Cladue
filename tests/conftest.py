@@ -4,7 +4,7 @@ import os
 from collections.abc import AsyncIterator
 from datetime import datetime
 from pathlib import Path
-from typing import Unpack
+from typing import Unpack, cast
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -49,7 +49,7 @@ os.environ["ANTHROPIC_AUTH_TOKEN"] = ""
 @pytest.fixture(autouse=True)
 def _response_delivery_context(request: pytest.FixtureRequest):
     """Direct provider tests run inside an unreleased private response context."""
-    node: object = request.node
+    node = cast("pytest.Item | pytest.Collector", request.node)
     if "api" in node.path.relative_to(Path(__file__).parent).parts:
         yield
         return
