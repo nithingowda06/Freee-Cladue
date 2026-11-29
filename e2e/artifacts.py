@@ -1,7 +1,7 @@
 """Keep failure evidence without serializing artifacts already due for deletion."""
 
+from typing import cast
 from unittest.mock import Mock
-from typing import Any, cast
 
 import pytest
 from playwright.sync_api import BrowserContext
@@ -16,9 +16,9 @@ def discard_passed_artifacts(
     record_context = recorder.on_will_close_browser_context
 
     def close_context(context: BrowserContext | Mock):
-        node: Any = request.node
-        report: object = getattr(node, "rep_call", None)
-        passed: object = getattr(report, "passed", None)
+        node = cast("pytest.Item | pytest.Collector", request.node)
+        report = getattr(node, "rep_call", None)
+        passed = getattr(report, "passed", None)
         if (
             passed is True
             and request.config.getoption("--tracing") != "on"
