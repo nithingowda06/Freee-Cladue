@@ -188,7 +188,10 @@ def test_only_trusted_main_workflow_writes_caches() -> None:
     assert "actions/cache/save@" not in pull_request_workflow
     assert "actions/cache/save@" not in CI_SETUP.read_text(encoding="utf-8")
     assert main_workflow.count("actions/cache/save@") == 2
-    assert "if: github.ref_type == 'branch' && github.ref == 'refs/heads/main'" in main_workflow
+    assert (
+        "if: github.ref_type == 'branch' && github.ref == 'refs/heads/main'"
+        in main_workflow
+    )
 
 
 def test_uv_workflows_share_managed_python_cache_policy() -> None:
