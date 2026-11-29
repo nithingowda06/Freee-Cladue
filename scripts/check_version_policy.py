@@ -22,6 +22,12 @@ def git(*args: str) -> str:
 
 
 def changed_paths(base: str, head: str) -> list[str]:
+    # Handle initial commit (no parent): diff against empty tree
+    empty_tree = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+    try:
+        git("rev-parse", "--verify", "--end-of-options", f"{base}^{{commit}}")
+    except subprocess.CalledProcessError:
+        base = empty_tree
     return list(
         filter(
             None,
