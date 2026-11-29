@@ -10,6 +10,10 @@ readme = "README.md"
 license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
 requires-python = "==3.14.10"
+authors = [
+    {name = "Nithin M", email = "nithinmgowda06@gmail.com"},
+    {name = "Ali Khokhar", email = "alishahryar1@users.noreply.github.com"},
+]
 dependencies = [
     "packaging>=26.3",
     "anyio>=4.16.0",
