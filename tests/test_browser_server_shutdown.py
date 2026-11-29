@@ -64,7 +64,8 @@ def test_slow_server_finishes_after_diagnostic_threshold(
         )
         assert not thread.is_alive()
         output = capfd.readouterr().err
-        assert request.node.nodeid in output
+        node: object = request.node
+        assert node.nodeid in output
         assert "pending-code-job" in output
         assert "Code jobs: 1" in output
         assert "serve" in output

@@ -49,7 +49,8 @@ os.environ["ANTHROPIC_AUTH_TOKEN"] = ""
 @pytest.fixture(autouse=True)
 def _response_delivery_context(request: pytest.FixtureRequest):
     """Direct provider tests run inside an unreleased private response context."""
-    if "api" in request.node.path.relative_to(Path(__file__).parent).parts:
+    node: object = request.node
+    if "api" in node.path.relative_to(Path(__file__).parent).parts:
         yield
         return
     with bind_stream_delivery(StreamDeliveryState()):
